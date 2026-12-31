@@ -1,10 +1,10 @@
 build:
-	cargo build --bin routing --bin runner --bin cron --bin logs --bin downloader --all-features
+	cargo build --bin routing --bin runner --bin cron --bin logs --bin downloader --bin cleaner --all-features
 build-release:
-	cargo build --release --bin routing --bin runner --bin cron --bin logs --bin downloader --all-features
+	cargo build --release --bin routing --bin runner --bin cron --bin logs --bin downloader --bin cleaner --all-features
 
 aarch64:
-	cross build --release --target aarch64-unknown-linux-gnu --bin routing --bin runner --bin cron --bin logs --bin downloader --all-features
+	cross build --release --target aarch64-unknown-linux-gnu --bin routing --bin runner --bin cron --bin logs --bin downloader --bin cleaner --all-features
 
 install: clean-bin build
 	mkdir bin
@@ -13,6 +13,7 @@ install: clean-bin build
 	cp target/debug/cron bin/
 	cp target/debug/logs bin/
 	cp target/debug/downloader bin/
+	cp target/debug/cleaner bin/
 install-aarch64: clean-bin aarch64
 	mkdir bin
 	cp target/aarch64-unknown-linux-gnu/release/routing bin/
@@ -20,6 +21,7 @@ install-aarch64: clean-bin aarch64
 	cp target/aarch64-unknown-linux-gnu/release/cron bin/
 	cp target/aarch64-unknown-linux-gnu/release/logs bin/
 	cp target/aarch64-unknown-linux-gnu/release/downloader bin/
+	cp target/aarch64-unknown-linux-gnu/release/cleaner bin/
 
 clean: clean-target clean-bin
 clean-target:

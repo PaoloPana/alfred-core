@@ -15,6 +15,19 @@ Each module does a specific job: there is a module which receives and sends mess
 ## Broker
 There is no daemon anymore: the modules connect to an MQTT 5 broker. See [broker.md](broker.md) for the setup and [protocol.md](protocol.md) for the message format.
 
+## Cleaner
+Deletes the old temporary files of the modules (e.g. audio files) from `tmp_dir`, checking every 5 minutes. To run it, add
+`"cleaner"` to `modules`; it does not need the broker.
+
+```toml
+[cleaner]
+max_age_minutes = "60"     # default: 60
+extensions = "wav,mp3"     # default: wav,mp3
+```
+
+`tmp_dir` can be shared with other programs, so only the files named `<uuid v4>.<extension>` are deleted: a module that
+wants its temporary files to be cleaned has to follow this convention. Subdirectories and symbolic links are ignored.
+
 ## Cron
 ## Downloader
 ## Logs

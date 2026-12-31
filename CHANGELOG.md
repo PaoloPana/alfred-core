@@ -2,6 +2,9 @@
 
 ## [Unreleased] - yyyy-mm-dd
 
+### Added
+- cleaner bin for deleting the old temporary files of the modules from `tmp_dir`: add `"cleaner"` to `modules` to run it (see `docs/details.md`)
+
 ## [0.5.0] - 2026-10-25
 
 The transport is now an MQTT 5 broker (e.g. Mosquitto) instead of ZeroMQ. `AlfredModule` and `Connection` keep their API, but modules built on 0.4 or older cannot talk to modules built on this version.
