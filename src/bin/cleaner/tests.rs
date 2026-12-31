@@ -2,8 +2,8 @@ use std::fs::File;
 use std::path::PathBuf;
 use super::*;
 
-const OLD: Duration = Duration::from_secs(61 * 60);
-const RECENT: Duration = Duration::from_secs(59 * 60);
+const OLD: Duration = Duration::from_mins(61);
+const RECENT: Duration = Duration::from_mins(59);
 
 fn cleaner() -> Cleaner {
     Cleaner::new(None, None).expect("Invalid default configuration")

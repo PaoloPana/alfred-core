@@ -16,7 +16,7 @@ use alfred_core::config::Config;
 const MODULE_NAME: &str = "cleaner";
 const DEFAULT_MAX_AGE_MINUTES: u64 = 60;
 const DEFAULT_EXTENSIONS: &str = "wav,mp3";
-const CHECK_INTERVAL: Duration = Duration::from_secs(5 * 60);
+const CHECK_INTERVAL: Duration = Duration::from_mins(5);
 
 struct Cleaner {
     max_age: Duration,
